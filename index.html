@@ -1,6 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Upload your photo</title>
-<meta http-equiv="refresh" content="0;url=https://lturaya-macbook-pro.tail679599.ts.net/">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}
@@ -13,4 +12,19 @@ p{margin:0 0 18px}
 a.btn{display:inline-block;background:#ff4b3e;color:#fff;border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;padding:14px 22px;font-weight:900;text-decoration:none}
 .brand{font-weight:900;font-size:14px;margin-top:18px}
 @media (prefers-reduced-motion:no-preference){.frame{animation:t 1.2s ease-in-out infinite alternate}@keyframes t{to{transform:rotate(3deg)}}}
-</style></head><body><main class="card"><div class="frame"><div></div></div><h1>Opening the photo upload…</h1><p>One moment — taking you there now.</p><a class="btn" href="https://lturaya-macbook-pro.tail679599.ts.net/">Tap here if it doesn't open</a><div class="brand">BadgeHub</div></main></body></html>
+</style></head><body><main class="card"><div class="frame"><div></div></div>
+<div id="open"><h1>Opening the photo upload…</h1><p>One moment — taking you there now.</p></div>
+<div id="closed" hidden><h1>Uploads are closed right now</h1><p>The photo booth is taking a break. Please try again a little later.</p><a class="btn" href="">Try again</a></div>
+<noscript><p><a class="btn" href="https://lturaya-macbook-pro.tail679599.ts.net/">Open the photo upload</a></p></noscript>
+<div class="brand">BadgeHub</div>
+<script>
+  // This page never changes, so a cached copy is always right: it asks the portal whether it's up.
+  const url = 'https://lturaya-macbook-pro.tail679599.ts.net/';
+  const ctl = new AbortController();
+  setTimeout(() => ctl.abort(), 8000);
+  fetch(url + 'api.php?a=ping', { cache: 'no-store', signal: ctl.signal })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { if (!d.ok) throw 0; location.replace(url); })
+    .catch(() => { document.getElementById('open').hidden = true; document.getElementById('closed').hidden = false; });
+</script>
+</main></body></html>
